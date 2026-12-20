@@ -90,60 +90,89 @@
       z-index: -1;
     }
 
-    /* --- PANTALLA 1: PORTADA --- */
+    /* --- PANTALLA 1: PORTADA CON VIRGEN GRANDE DE FONDO --- */
     #screen-1 {
       background: radial-gradient(circle at center, #0e2942 0%, #040a12 100%);
       text-align: center;
+      overflow: hidden;
+    }
+
+    .virgen-bg-cover {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      height: 92vh;
+      max-height: 950px;
+      width: auto;
+      max-width: none;
+      object-fit: contain;
+      object-position: bottom center;
+      z-index: 1;
+      opacity: 0.92;
+      filter: drop-shadow(0 0 35px rgba(229, 184, 66, 0.45));
+      animation: pulseVirgenBg 5s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+
+    .portada-overlay {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(6, 17, 28, 0.25) 0%, rgba(4, 10, 18, 0.72) 100%);
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .portada-content {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 460px;
     }
 
     .logo-container {
-      margin-bottom: 24px;
-      position: relative;
+      margin-bottom: 18px;
       display: flex;
       justify-content: center;
     }
 
     .logo-img {
-      width: 80vmin;
-      max-width: 320px;
+      width: 78vmin;
+      max-width: 300px;
       height: auto;
       display: block;
       margin: 0 auto;
-      filter: drop-shadow(0 0 25px rgba(229, 184, 66, 0.6));
+      filter: drop-shadow(0 4px 18px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 22px rgba(229, 184, 66, 0.7));
       animation: floatLogo 4s ease-in-out infinite alternate;
-    }
-
-    .virgen-preview {
-      width: 160px;
-      height: auto;
-      display: block;
-      margin: 0 auto 20px auto;
-      filter: drop-shadow(0 0 20px rgba(229, 184, 66, 0.5));
-      animation: pulseVirgen 3s ease-in-out infinite alternate;
     }
 
     .portada-title {
       font-family: 'Cinzel', serif;
-      color: var(--dorado);
+      color: var(--dorado-brillante);
       font-size: 1.4rem;
       letter-spacing: 2px;
-      text-shadow: 0 2px 10px rgba(0,0,0,0.5);
-      margin-bottom: 10px;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.95), 0 0 10px rgba(0,0,0,0.8);
+      margin-bottom: 8px;
       text-align: center;
     }
 
     .portada-subtitle {
-      font-size: 0.9rem;
+      font-size: 0.92rem;
+      font-weight: 700;
       color: var(--crema);
-      letter-spacing: 1px;
-      margin-bottom: 36px;
-      opacity: 0.85;
+      letter-spacing: 1.5px;
+      margin-bottom: 34px;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.95);
       text-align: center;
     }
 
-    /* BOTÓN INTERACTIVO */
+    /* BOTÓN INTERACTIVO (AZUL DEGRADADO) */
     .btn-action {
-      background: linear-gradient(135deg, var(--rojo-vivo) 0%, #900c3f 100%);
+      background: linear-gradient(135deg, #2185d0 0%, #0b3c5d 55%, #062038 100%);
       color: #fff;
       font-weight: 700;
       font-size: 1.05rem;
@@ -151,7 +180,7 @@
       border: 3px solid var(--dorado);
       border-radius: 50px;
       cursor: pointer;
-      box-shadow: 0 0 25px rgba(229, 184, 66, 0.4), 0 5px 15px rgba(0,0,0,0.4);
+      box-shadow: 0 0 25px rgba(29, 112, 184, 0.65), 0 6px 18px rgba(0,0,0,0.6);
       transition: transform 0.2s;
       animation: pulseBtn 1.8s infinite;
       display: inline-flex;
@@ -185,7 +214,6 @@
       align-items: center;
     }
 
-    /* ANIMACIÓN ENTRADA VIRGEN (Opción B) */
     .virgen-central {
       width: 140px;
       height: auto;
@@ -274,7 +302,7 @@
     }
 
     .btn-map {
-      background: #1d70b8;
+      background: linear-gradient(135deg, #2185d0 0%, #0b3c5d 100%);
       border: 1px solid var(--dorado);
       border-radius: 20px;
       color: white;
@@ -397,12 +425,12 @@
     /* ANIMACIONES */
     @keyframes floatLogo {
       from { transform: translateY(0); }
-      to { transform: translateY(-10px); }
+      to { transform: translateY(-8px); }
     }
 
-    @keyframes pulseVirgen {
-      0% { filter: drop-shadow(0 0 15px rgba(229, 184, 66, 0.4)); transform: scale(1); }
-      100% { filter: drop-shadow(0 0 30px rgba(229, 184, 66, 0.8)); transform: scale(1.04); }
+    @keyframes pulseVirgenBg {
+      0% { filter: drop-shadow(0 0 22px rgba(229, 184, 66, 0.35)); transform: translateX(-50%) scale(1); }
+      100% { filter: drop-shadow(0 0 40px rgba(229, 184, 66, 0.65)); transform: translateX(-50%) scale(1.03); }
     }
 
     @keyframes entradaVirgen {
@@ -411,8 +439,8 @@
     }
 
     @keyframes pulseBtn {
-      0%, 100% { box-shadow: 0 0 15px rgba(229, 184, 66, 0.4); }
-      50% { box-shadow: 0 0 30px rgba(229, 184, 66, 0.8), 0 0 10px #fff; }
+      0%, 100% { box-shadow: 0 0 18px rgba(29, 112, 184, 0.55); }
+      50% { box-shadow: 0 0 32px rgba(33, 133, 208, 0.95), 0 0 12px rgba(229, 184, 66, 0.65); }
     }
 
     /* ANIMACIÓN SUAVE FADE IN */
@@ -424,9 +452,9 @@
       to { opacity: 1; }
     }
 
-    /* BOTÓN SECUNDARIO */
+    /* BOTÓN SECUNDARIO (AZUL DEGRADADO SUTIL) */
     .btn-secondary {
-      background: transparent;
+      background: linear-gradient(135deg, rgba(29, 112, 184, 0.85) 0%, rgba(6, 32, 56, 0.95) 100%);
       color: var(--dorado-brillante);
       font-weight: 700;
       font-size: 0.95rem;
@@ -443,6 +471,7 @@
     }
 
     @media (max-width: 480px) {
+      .virgen-bg-cover { height: 85vh; }
       .card-invitacion, .card-programa { padding: 18px 14px; }
       .invita-header { font-size: 0.88rem; }
       .invita-body { font-size: 0.78rem; }
@@ -465,18 +494,23 @@
 
   <!-- PANTALLA 1: PORTADA -->
   <div id="screen-1" class="screen active">
-    <div class="logo-container">
-      <img src="https://raw.githubusercontent.com/bruner25/centralistaspuno/refs/heads/main/logodorado_centras.png" alt="Caporales Centralistas Puno" class="logo-img">
+    <!-- Virgen de fondo grande -->
+    <img src="https://raw.githubusercontent.com/bruner25/centralistaspuno/refs/heads/main/virgen.png" alt="Virgen de la Candelaria" class="virgen-bg-cover">
+    <div class="portada-overlay"></div>
+
+    <!-- Contenido encima de la Virgen -->
+    <div class="portada-content">
+      <div class="logo-container">
+        <img src="https://raw.githubusercontent.com/bruner25/centralistaspuno/refs/heads/main/logodorado_centras.png" alt="Caporales Centralistas Puno" class="logo-img">
+      </div>
+
+      <h2 class="portada-title">FESTIVIDAD VIRGEN DE LA CANDELARIA 2027</h2>
+      <p class="portada-subtitle">A.C. CAPORALES CENTRALISTAS PUNO</p>
+
+      <button type="button" class="btn-action" id="btn-start">
+        ✨ TOCAR PARA ABRIR INVITACIÓN ✨
+      </button>
     </div>
-    
-    <img src="https://raw.githubusercontent.com/bruner25/centralistaspuno/refs/heads/main/virgen.png" alt="Virgen de la Candelaria" class="virgen-preview">
-
-    <h2 class="portada-title">FESTIVIDAD VIRGEN DE LA CANDELARIA 2027</h2>
-    <p class="portada-subtitle">A.C. CAPORALES CENTRALISTAS PUNO</p>
-
-    <button type="button" class="btn-action" id="btn-start">
-      ✨ TOCAR PARA ABRIR INVITACIÓN ✨
-    </button>
   </div>
 
   <!-- PANTALLA 2: INVITACIÓN -->
