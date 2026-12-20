@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>✨ Invitación - Caporales Centralistas Puno 2027 🎺</title>
+
+  <!-- Previsualización en WhatsApp / Redes -->
+  <meta property="og:title" content="✨ INVITACIÓN ESPECIAL - Caporales Centralistas Puno" />
+  <meta property="og:description" content="Misa de Inicio de Actividades y Presentación del Traje 2027 • Festividad Virgen de la Candelaria" />
+  <meta property="og:image" content="https://bruner25.github.io/ghl/previem.png" />
+
+  <!-- FUENTES -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Great+Vibes&family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+    :root {
+      --azul-central: #0b3c5d;
+      --azul-brillante: #1d70b8;
+      --rojo-vivo: #c0392b;
+      --dorado: #e5b842;
+      --dorado-brillante: #f9d976;
+      --crema: #fdf8eb;
+      --oscuro: #06111c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      background-color: var(--oscuro);
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: 'Montserrat', sans-serif;
+      color: #fff;
+    }
+
+    /* --- CANVAS DE PARTICULAS CELESTIALES --- */
+    #sparkle-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    /* --- PANTALLAS (PASOS) --- */
+    .screen {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-y: auto;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+      z-index: 10;
+    }
+
+    .screen.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* --- FONDO CON IGLESIA --- */
+    .bg-church {
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(to bottom, rgba(6, 17, 28, 0.85) 0%, rgba(11, 60, 93, 0.9) 50%, rgba(6, 11, 16, 0.95) 100%),
+                        url('templo-sjb-puno.jpg'); /* Sube templo-sjb-puno.jpg a tu GitHub */
+      background-size: cover;
+      background-position: center top;
+      filter: saturate(0.9) contrast(1.1);
+      z-index: -1;
+    }
+
+    /* --- PANTALLA 1: PORTADA --- */
+    #screen-1 {
+      background: radial-gradient(circle at center, #0e2942 0%, #040a12 100%);
+      text-align: center;
+    }
+
+    .logo-container {
+      margin-bottom: 30px;
+      position: relative;
+    }
+
+    .logo-img {
+      width: 80vmin;
+      max-width: 320px;
+      height: auto;
+      filter: drop-shadow(0 0 25px rgba(229, 184, 66, 0.6));
+      animation: floatLogo 4s ease-in-out infinite alternate;
+    }
+
+    .virgen-preview {
+      width: 160px;
+      height: auto;
+      margin-bottom: 20px;
+      filter: drop-shadow(0 0 20px rgba(229, 184, 66, 0.5));
+      animation: pulseVirgen 3s ease-in-out infinite alternate;
+    }
+
+    .portada-title {
+      font-family: 'Cinzel', serif;
+      color: var(--dorado);
+      font-size: 1.4rem;
+      letter-spacing: 2px;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+      margin-bottom: 10px;
+    }
+
+    .portada-subtitle {
+      font-size: 0.9rem;
+      color: var(--crema);
+      letter-spacing: 1px;
+      margin-bottom: 40px;
+      opacity: 0.85;
+    }
+
+    /* BOTÓN INTERACTIVO */
+    .btn-action {
+      background: linear-gradient(135deg, var(--rojo-vivo) 0%, #900c3f 100%);
+      color: #fff;
+      font-weight: 700;
+      font-size: 1.1rem;
+      padding: 16px 36px;
+      border: 3px solid var(--dorado);
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 0 25px rgba(229, 184, 66, 0.4), 0 5px 15px rgba(0,0,0,0.4);
+      transition: transform 0.2s;
+      animation: pulseBtn 1.8s infinite;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-action:active {
+      transform: scale(0.95);
+    }
+
+    /* --- PANTALLA 2: INVITACIÓN --- */
+    .card-invitacion {
+      background: rgba(11, 40, 68, 0.92);
+      border: 3px solid var(--dorado);
+      border-radius: 24px;
+      width: 100%;
+      max-width: 480px;
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+      margin: auto;
+      position: relative;
+      overflow-y: auto;
+      max-height: 92vh;
+    }
+
+    /* ANIMACIÓN ENTRADA VIRGEN (Opción B) */
+    .virgen-central {
+      width: 140px;
+      height: auto;
+      margin: 0 auto 10px auto;
+      display: block;
+      filter: drop-shadow(0 0 25px rgba(229, 184, 66, 0.8));
+      animation: entradaVirgen 1.8s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+      transform-origin: bottom center;
+    }
+
+    .header-logo-mini {
+      width: 110px;
+      height: auto;
+      margin-bottom: 8px;
+    }
+
+    .banner-text {
+      background-color: var(--rojo-vivo);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.75rem;
+      padding: 5px 14px;
+      border-radius: 20px;
+      display: inline-block;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+      border: 1px solid var(--dorado);
+    }
+
+    .invita-header {
+      font-family: 'Cinzel', serif;
+      color: var(--dorado-brillante);
+      font-size: 1rem;
+      letter-spacing: 1.5px;
+      line-height: 1.4;
+      margin-bottom: 12px;
+    }
+
+    .invita-body {
+      font-size: 0.88rem;
+      line-height: 1.55;
+      color: #fff;
+      margin-bottom: 16px;
+      padding: 0 5px;
+    }
+
+    .evento-box {
+      background: rgba(6, 21, 38, 0.85);
+      border-left: 4px solid var(--dorado);
+      border-right: 4px solid var(--dorado);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 14px;
+      text-align: left;
+    }
+
+    .evento-title {
+      font-family: 'Cinzel', serif;
+      color: var(--dorado-brillante);
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      text-align: center;
+      border-bottom: 1px solid rgba(229, 184, 66, 0.3);
+      padding-bottom: 4px;
+    }
+
+    .evento-item {
+      font-size: 0.82rem;
+      margin: 4px 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-map {
+      background: #1d70b8;
+      border: 1px solid var(--dorado);
+      border-radius: 20px;
+      color: white;
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 4px;
+    }
+
+    .saludo-navideno {
+      font-family: 'Great Vibes', cursive;
+      font-size: 1.6rem;
+      color: var(--dorado);
+      line-height: 1.2;
+      margin: 12px 0;
+    }
+
+    .deseo-texto {
+      font-size: 0.78rem;
+      line-height: 1.45;
+      color: var(--crema);
+      opacity: 0.9;
+      font-style: italic;
+      margin-bottom: 14px;
+    }
+
+    .firma {
+      border-top: 1px solid rgba(229, 184, 66, 0.25);
+      padding-top: 10px;
+      font-size: 0.78rem;
+      margin-bottom: 14px;
+    }
+
+    .firma strong {
+      color: var(--dorado-brillante);
+      display: block;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+    }
+
+    .lema {
+      font-family: 'Cinzel', serif;
+      font-size: 0.75rem;
+      color: var(--dorado);
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 16px;
+    }
+
+    /* --- PANTALLA 3: PROGRAMA --- */
+    .card-programa {
+      background: rgba(11, 40, 68, 0.94);
+      border: 3px solid var(--dorado);
+      border-radius: 24px;
+      width: 100%;
+      max-width: 480px;
+      padding: 22px 18px;
+      text-align: center;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+      margin: auto;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .prog-title {
+      font-family: 'Cinzel', serif;
+      color: var(--dorado-brillante);
+      font-size: 1.6rem;
+      letter-spacing: 2px;
+      margin-bottom: 15px;
+      border-bottom: 2px solid var(--dorado);
+      padding-bottom: 6px;
+    }
+
+    .prog-timeline {
+      text-align: left;
+      margin-bottom: 20px;
+    }
+
+    .prog-item {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: 12px;
+      background: rgba(6, 21, 38, 0.6);
+      border-radius: 10px;
+      padding: 10px;
+      border-left: 3px solid var(--rojo-vivo);
+    }
+
+    .prog-time {
+      font-weight: 800;
+      color: var(--dorado);
+      font-size: 0.85rem;
+      min-width: 75px;
+      padding-right: 8px;
+      border-right: 1px solid rgba(255,255,255,0.15);
+    }
+
+    .prog-desc {
+      padding-left: 10px;
+      font-size: 0.82rem;
+      line-height: 1.35;
+      color: var(--crema);
+    }
+
+    /* ANIMACIONES */
+    @keyframes floatLogo {
+      from { transform: translateY(0); }
+      to { transform: translateY(-10px); }
+    }
+
+    @keyframes pulseVirgen {
+      0% { filter: drop-shadow(0 0 15px rgba(229, 184, 66, 0.4)); transform: scale(1); }
+      100% { filter: drop-shadow(0 0 30px rgba(229, 184, 66, 0.8)); transform: scale(1.04); }
+    }
+
+    @keyframes entradaVirgen {
+      0% { opacity: 0; transform: scale(0.7) translateY(40px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    @keyframes pulseBtn {
+      0%, 100% { box-shadow: 0 0 15px rgba(229, 184, 66, 0.4); }
+      50% { box-shadow: 0 0 30px rgba(229, 184, 66, 0.8), 0 0 10px #fff; }
+    }
+
+    /* ANIMACIÓN SUAVE FADE IN */
+    .fade-in-text {
+      animation: fadeInText 1.2s ease forwards;
+      opacity: 0;
+    }
+    @keyframes fadeInText {
+      to { opacity: 1; }
+    }
+
+    /* BOTÓN SECUNDARIO */
+    .btn-secondary {
+      background: transparent;
+      color: var(--dorado-brillante);
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 12px 24px;
+      border: 2px solid var(--dorado);
+      border-radius: 30px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      width: 100%;
+      justify-content: center;
+    }
+
+    @media (max-width: 480px) {
+      .card-invitacion, .card-programa { padding: 18px 14px; }
+      .invita-header { font-size: 0.88rem; }
+      .invita-body { font-size: 0.78rem; }
+      .saludo-navideno { font-size: 1.35rem; }
+      .deseo-texto { font-size: 0.72rem; }
+      .prog-time { min-width: 65px; font-size: 0.75rem; }
+      .prog-desc { font-size: 0.75rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ELEMENTO DE AUDIO (Reemplaza con tu enlace de GitHub o Dropbox) -->
+  <audio id="bg-music" loop>
+    <source src="https://www.bellduscompany.com/nicol/ChristmasSpirit.mp3" type="audio/mp3">
+  </audio>
+
+  <!-- CANVAS DE PARTICULAS CELESTIALES -->
+  <canvas id="sparkle-canvas"></canvas>
+
+  <!-- PANTALLA 1: PORTADA -->
+  <div id="screen-1" class="screen active">
+    <div class="logo-container">
+      <!-- Logo Centralistas -->
+      <img src="logodorado_centras.png" alt="Caporales Centralistas Puno" class="logo-img">
+    </div>
+    
+    <!-- Imagen Virgen -->
+    <img src="virgen.png" alt="Virgen de la Candelaria" class="virgen-preview">
+
+    <h2 class="portada-title">FESTIVIDAD VIRGEN DE LA CANDELARIA 2027</h2>
+    <p class="portada-subtitle">A.C. CAPORALES CENTRALISTAS PUNO</p>
+
+    <button type="button" class="btn-action" id="btn-start">
+      ✨ TOCAR PARA ABRIR INVITACIÓN ✨
+    </button>
+  </div>
+
+  <!-- PANTALLA 2: INVITACIÓN -->
+  <div id="screen-2" class="screen">
+    <div class="bg-church"></div>
+    <div class="card-invitacion fade-in-text">
+      
+      <!-- Imagen Virgen animada -->
+      <img src="virgen.png" alt="Virgen de la Candelaria" class="virgen-central">
+      
+      <!-- Logo en miniatura -->
+      <img src="logodorado_centras.png" alt="Caporales Centralistas" class="header-logo-mini">
+
+      <div class="banner-text">✨ INVITACIÓN ESPECIAL ✨</div>
+
+      <div class="invita-header">
+        LA ASOCIACIÓN CULTURAL CAPORALES CENTRALISTAS PUNO
+      </div>
+
+      <div class="invita-body">
+        Tiene el agrado de invitarlo (a) a participar de la <strong>Misa de Inicio de Actividades</strong> rumbo a la Festividad Virgen de la Candelaria 2027.
+      </div>
+
+      <!-- Evento 1: Misa -->
+      <div class="evento-box">
+        <div class="evento-title">⛪ MISA DE INICIO DE ACTIVIDADES</div>
+        <div class="evento-item">📅 Sábado 02 de enero</div>
+        <div class="evento-item">🕕 4:45 p. m.</div>
+        <div class="evento-item">📍 Parroquia San Juan Bautista – Puno</div>
+        <a href="https://maps.app.goo.gl/QGYKTW1KXT2bQFFi9" target="_blank" class="btn-map">
+          📍 Ver ubicación en Google Maps
+        </a>
+      </div>
+
+      <div class="invita-body">
+        Asimismo, nos es grato extenderles una cordial invitación a la <strong>PRESENTACIÓN OFICIAL DEL TRAJE 2027</strong>, una noche especial que marcará el inicio de un nuevo camino lleno de fe, unión y sentimiento.
+      </div>
+
+      <!-- Evento 2: Presentación -->
+      <div class="evento-box">
+        <div class="evento-title">🎺 PRESENTACIÓN OFICIAL DEL TRAJE 2027</div>
+        <div class="evento-item">📅 Sábado 02 de enero</div>
+        <div class="evento-item">🕕 A partir de las 6:00 p. m.</div>
+        <div class="evento-item">📍 Club de Tiro – Puno</div>
+        <a href="https://maps.app.goo.gl/QGYKTW1KXT2bQFFi9" target="_blank" class="btn-map">
+          📍 Ver ubicación en Google Maps
+        </a>
+      </div>
+
+      <div class="saludo-navideno">¡Feliz Navidad y Próspero Año Nuevo!</div>
+      <div class="deseo-texto">
+        Que el venidero Año Nuevo 2027 llegue colmado de bendiciones, salud, unión y prosperidad para todos nuestros integrantes y sus respectivas familias. Que la paz, la felicidad y el amor reinen siempre en cada uno de sus hogares.
+      </div>
+
+      <div class="firma">
+        Con estima y aprecio,
+        <strong>JOSÉ G. AGUIRRE CATACORA Y ESPOSA</strong>
+        Presidente 2026 - 2027
+      </div>
+
+      <div class="lema">
+        "¡AQUÍ LLEGAN LOS CENTRALISTAS, PARA CANTARTE CON EL ALMA!<br>¡ARRIBA CENTRAS!"
+      </div>
+
+      <button type="button" class="btn-action" id="btn-to-program" style="width: 100%; justify-content: center; margin-top: 10px;">
+        📅 VER PROGRAMA OFICIAL
+      </button>
+    </div>
+  </div>
+
+  <!-- PANTALLA 3: PROGRAMA -->
+  <div id="screen-3" class="screen">
+    <div class="bg-church"></div>
+    <div class="card-programa fade-in-text">
+      
+      <div class="prog-title">✨ PROGRAMA OFICIAL ✨</div>
+
+      <div class="prog-timeline">
+        <div class="prog-item">
+          <div class="prog-time">4:45 p. m.</div>
+          <div class="prog-desc"><strong>Misa de inicio de actividades</strong><br>Parroquia San Juan Bautista</div>
+        </div>
+        <div class="prog-item">
+          <div class="prog-time">5:45 p. m.</div>
+          <div class="prog-desc"><strong>Recorrido</strong> por las principales arterias de la ciudad</div>
+        </div>
+        <div class="prog-item">
+          <div class="prog-time">8:30 p. m.</div>
+          <div class="prog-desc"><strong>Sahumerio</strong> a la Virgen de la Candelaria</div>
+        </div>
+        <div class="prog-item">
+          <div class="prog-time">9:00 p. m.</div>
+          <div class="prog-desc"><strong>Ceremonia central</strong></div>
+        </div>
+        <div class="prog-item">
+          <div class="prog-time">10:00 p. m.</div>
+          <div class="prog-desc"><strong>Concurso</strong> pareja caporal</div>
+        </div>
+        <div class="prog-item">
+          <div class="prog-time">11:00 p. m.</div>
+          <div class="prog-desc"><strong>Presentación del tema 2027</strong></div>
+        </div>
+        <div class="prog-item">
+          <div class="prog-time">11:30 p. m.</div>
+          <div class="prog-desc"><strong>Presentación del traje 2027</strong></div>
+        </div>
+        <div class="prog-item">
+          <div class="prog-time">00:30 a. m.</div>
+          <div class="prog-desc">Presentación de la <strong>Agrupación Minerva</strong></div>
+        </div>
+      </div>
+
+      <button type="button" class="btn-secondary" id="btn-back-to-inv">
+        ↩️ VOLVER A LA INVITACIÓN
+      </button>
+    </div>
+  </div>
+
+  <script>
+    /* --- SISTEMA DE PARTÍCULAS / DESTELLOS --- */
+    const canvas = document.getElementById('sparkle-canvas');
+    const ctx = canvas.getContext('2d');
+    let width, height;
+    let particles = [];
+    const particleCount = 100;
+
+    function resize() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    }
+
+    class Sparkle {
+      constructor() { this.reset(); this.y = Math.random() * height; }
+      reset() {
+        this.x = Math.random() * width;
+        this.y = -10;
+        this.size = Math.random() * 2.5 + 0.8;
+        this.speedY = Math.random() * 0.9 + 0.3;
+        this.speedX = Math.random() * 0.6 - 0.3;
+        this.opacity = Math.random() * 0.6 + 0.3;
+        // Colores: Dorados, destellos blancos, rojo y azul sutiles
+        const colors = [
+          `rgba(255, 215, 0, ${this.opacity})`,
+          `rgba(255, 248, 220, ${this.opacity})`,
+          `rgba(255, 255, 255, ${this.opacity})`,
+          `rgba(29, 112, 184, 0.4)`,
+          `rgba(192, 57, 43, 0.4)`
+        ];
+        this.color = colors[Math.floor(Math.random() * colors.length)];
+      }
+      update() {
+        this.y += this.speedY;
+        this.x += this.speedX + Math.sin(this.y * 0.015) * 0.2;
+        if (this.y > height) this.reset();
+      }
+      draw() {
+        ctx.fillStyle = this.color;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function initSparkles() {
+      resize();
+      for (let i = 0; i < particleCount; i++) particles.push(new Sparkle());
+      loopSparkles();
+    }
+    function loopSparkles() {
+      ctx.clearRect(0, 0, width, height);
+      particles.forEach(p => { p.update(); p.draw(); });
+      requestAnimationFrame(loopSparkles);
+    }
+    window.addEventListener('resize', resize);
+    initSparkles();
+
+    /* --- LÓGICA DE NAVEGACIÓN Y AUDIO --- */
+    const bgMusic = document.getElementById('bg-music');
+    const s1 = document.getElementById('screen-1');
+    const s2 = document.getElementById('screen-2');
+    const s3 = document.getElementById('screen-3');
+
+    document.getElementById('btn-start').addEventListener('click', () => {
+      bgMusic.volume = 0.6;
+      bgMusic.play().catch(e => console.log("Interacción requerida", e));
+
+      s1.classList.remove('active');
+      s2.classList.add('active');
+
+      confetti({
+        particleCount: 70,
+        spread: 60,
+        origin: { y: 0.6 },
+        colors: ['#e5b842', '#1d70b8', '#c0392b', '#ffffff']
+      });
+    });
+
+    document.getElementById('btn-to-program').addEventListener('click', () => {
+      s2.classList.remove('active');
+      s3.classList.add('active');
+    });
+
+    document.getElementById('btn-back-to-inv').addEventListener('click', () => {
+      s3.classList.remove('active');
+      s2.classList.add('active');
+    });
+  </script>
+</body>
+</html>
